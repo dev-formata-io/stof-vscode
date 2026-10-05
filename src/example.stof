@@ -1,31 +1,48 @@
+import 'shared/rates.stof' as self.Rates;
+import json './data.json' on self.data;
+import pkg '@limitr'
 
-import stof "hello.stof" as ello;
+/// A credit with a dynamic cost.
+#[type]
+Credit: {
+    str! unit: 'credit'
+    float overhead_cost: 0
+    ms ttl: 10min
+    MiB memory: 2GB
+    ver version: 0.7.0-beta.1
+    float | str increment: 1
+    Promise<int> pending: null
 
-#[main]
-fn main(): str {
-    let l = 32.3;
-    for (i in 34) {
-        let v = 'hello';
-        return i;
+    fn overhead(units: float, context?: obj) -> float {
+        const rate = self.rates.get(context?.model ?? '');
+        if (rate == null) return units * self.overhead_cost;
+        (context.input * rate.input) + (context.output * rate.output)
     }
-    return `hello world ${hello}`;
 }
 
-fn another(): seconds {
-    drop self.another;
-    return 32;
+root Policy {
+    'half-seats': { count: 0 }
 }
 
-type Point extends Point2D {
-    /**
-     *  This is a comment in Stof.
-     */
-    fn hello(): rad {
-        return (): str => 'hello';
-        return 32rad; // return radians here
+#[test]
+#[schema((target: obj, target_val: float): bool => target_val >= 0)]
+async fn main(id: str = 'cus_1', n?: int) -> list {
+    using event = new { id, amount: 5 };
+    let total: float = 0;
+    const big = 0xFF + 0b1010 + 0o17 + 1_000 + 2.5e-3 + 3GiB + 45min;
+    ^outer for (const item in self.items) {
+        if (typeof item == 'obj' && typename item != 'Point') continue ^outer;
+        total += Num::round(item.value, 9);
     }
-
-    fn length() {
-        Number.sqrt(self.x.pow(2) + self.y.pow(2));
-    }
+    const shape = <Geometry.Point>.origin();
+    const area = self.unit.area<Shape>();
+    const ok = Lib?::maybe(using new { x: 1 }, b = 2,);
+    const s = `total: ${total * 2} for ${id}`;
+    const raw = r#"no "escapes" here"#;
+    const f = (x: int, y: int,): int => x * y;
+    try { throw('boom'); } catch (e: str) { pln(e); }
+    const p = await async { return self.this_value; };
+    switch (n) { case 1: { pln('one'); } default: {} }
+    drop(event);
+    return [true, false, null, void, this];
 }

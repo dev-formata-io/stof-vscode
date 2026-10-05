@@ -1,8 +1,8 @@
 # Stof VS Code Extension
 
-Syntax highlighting for the [Stof](https://docs.stof.dev) project.
+Syntax highlighting for [Stof](https://stof.dev) (`.stof` files).
 
-Stof is a unified data interface and interchange format for creating, sharing, and manipulating data. Stof removes the fragile and cumbersome parts of combining and using data in applications.
+Stof is portable, sandboxed logic inside data: JSON with functions, types, units, and tests that you can send anywhere and run safely in Rust, WebAssembly, and Python.
 
 ## Features
 

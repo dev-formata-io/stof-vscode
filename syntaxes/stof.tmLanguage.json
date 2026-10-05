@@ -20,6 +20,9 @@
 			},
 			"patterns": [
 				{
+					"include": "#lvariables"
+				},
+				{
 					"include": "#keywords"
 				},
 				{
@@ -32,11 +35,8 @@
 					"include": "#strings"
 				},
 				{
-					"include": "#lvariables"
-				},
-				{
-					"comment": "format",
-					"name": "meta.import.format.stof",
+					"comment": "format (Ex. import json .., import pkg ..)",
+					"name": "support.type.format.stof",
 					"match": "\\b[A-Za-z][A-Za-z0-9_]*\\b"
 				}
 			]
@@ -134,6 +134,11 @@
 		"constants": {
 			"patterns": [
 				{
+					"comment": "semantic versions (Ex. 0.7.0, 1.2.3-beta.1+build)",
+					"name": "constant.numeric.version.stof",
+					"match": "\\b\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?\\b"
+				},
+				{
 					"comment": "decimal integers and floats",
 					"name": "constant.numeric.decimal.stof",
 					"match": "\\b\\d[\\d_]*(\\.?)[\\d_]*(?:(E|e)([+-]?)([\\d_]+))?(km|kilometer|kilometers|hm|hectometer|hectometers|dcm|decameter|decameters|m|meter|meters|dm|decimeter|decimeters|cm|centimeter|centimeters|mm|millimeter|millimeters|um|micrometer|micrometers|nm|nanometer|nanometers|mi|mile|miles|yd|yard|yards|ft|foot|feet|in|inch|inches|day|days|hr|hrs|hour|hours|min|mins|minute|minutes|s|second|seconds|ms|millisecond|milliseconds|us|microsecond|microseconds|ns|nanosecond|nanoseconds|K|kelvin|Kelvin|C|celsius|Celsius|F|fahrenheit|Fahrenheit|Gt|gigatonne|gigatonnes|Mt|megatonne|megatonnes|t|tonne|tonnes|kg|kilogram|kilograms|g|gram|grams|mg|milligram|milligrams|ug|microgram|micrograms|ng|nanogram|nanograms|pg|picogram|picograms|ton|tons|Ton|Tons|lb|lbs|pound|pounds|oz|ounce|ounces|rad|radians|deg|degrees|prad|pradians|pdeg|pdegrees|bit|bits|byte|bytes|KiB|kibibytes|KB|kilobytes|MiB|mebibytes|MB|megabytes|GiB|gibibytes|GB|gigabytes|TiB|tebibytes|TB|terabytes|PiB|pebibytes|PB|petabytes|EiB|exbibytes|EB|exabytes|ZiB|zebibytes|ZB|zettabytes|YiB|yobibytes|YB|yottabytes)?\\b",
@@ -157,33 +162,18 @@
 				},
 				{
 					"comment": "hexadecimal integers",
-					"name": "constant.numeric.hex.rust",
-					"match": "\\b0x[\\da-fA-F_]+\\b",
-					"captures": {
-						"1": {
-							"name": "entity.name.type.numeric.rust"
-						}
-					}
+					"name": "constant.numeric.hex.stof",
+					"match": "\\b0x[\\da-fA-F_]+\\b"
 				},
 				{
 					"comment": "octal integers",
-					"name": "constant.numeric.oct.rust",
-					"match": "\\b0o[0-7_]+\\b",
-					"captures": {
-						"1": {
-							"name": "entity.name.type.numeric.rust"
-						}
-					}
+					"name": "constant.numeric.oct.stof",
+					"match": "\\b0o[0-7_]+\\b"
 				},
 				{
 					"comment": "binary integers",
-					"name": "constant.numeric.bin.rust",
-					"match": "\\b0b[01_]+\\b",
-					"captures": {
-						"1": {
-							"name": "entity.name.type.numeric.rust"
-						}
-					}
+					"name": "constant.numeric.bin.stof",
+					"match": "\\b0b[01_]+\\b"
 				},
 				{
 					"comment": "booleans",
@@ -222,13 +212,16 @@
 		"attributes": {
 			"comment": "attributes",
 			"name": "meta.attribute.stof",
-			"begin": "(#)(\\!?)(\\[)",
+			"begin": "(#)(\\!?)(\\[)\\s*([A-Za-z_][A-Za-z0-9_-]*)?",
 			"beginCaptures": {
 				"1": {
 					"name": "punctuation.definition.attribute.stof"
 				},
 				"3": {
 					"name": "punctuation.brackets.attribute.stof"
+				},
+				"4": {
+					"name": "entity.name.tag.attribute.stof"
 				}
 			},
 			"end": "\\]",
@@ -261,6 +254,12 @@
 				},
 				{
 					"include": "#functions"
+				},
+				{
+					"include": "#lvariables"
+				},
+				{
+					"include": "#variables"
 				}
 			]
 		},
@@ -269,7 +268,7 @@
 				{
 					"comment": "function definition",
 					"name": "meta.function.definition.stof",
-					"begin": "\\b(fn|async fn)\\s+((?:r#(?!self|super))?[A-Za-z0-9_]+)((\\()|(<))",
+					"begin": "\\b((?:async\\s+)?fn)\\s+((?:r#(?!self|super))?[A-Za-z0-9_]+)((\\()|(<))",
 					"beginCaptures": {
 						"1": {
 							"name": "keyword.other.fn.stof"
@@ -327,6 +326,15 @@
 					]
 				},
 				{
+					"comment": "calls to a specific prototype's function (Ex. self.area<Shape>())",
+					"match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=<[A-Za-z_][A-Za-z0-9_.]*>\\s*\\()",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.stof"
+						}
+					}
+				},
+				{
 					"comment": "function/method calls, chaining",
 					"name": "meta.function.call.stof",
 					"begin": "((?:r#(?!self|super))?[A-Za-z0-9_]+)(\\()",
@@ -379,62 +387,38 @@
 							"include": "#variables"
 						}
 					]
-				},
-				{
-					"comment": "function/method calls with turbofish",
-					"name": "meta.function.call.stof",
-					"begin": "((?:r#(?!this|self|super))?[A-Za-z0-9_]+)(?=::<.*>\\()",
-					"beginCaptures": {
-						"1": {
-							"name": "entity.name.function.stof"
-						}
-					},
-					"end": "\\)",
-					"endCaptures": {
-						"0": {
-							"name": "punctuation.brackets.round.stof"
-						}
-					},
-					"patterns": [
-						{
-							"include": "#block-comments"
-						},
-						{
-							"include": "#comments"
-						},
-						{
-							"include": "#attributes"
-						},
-						{
-							"include": "#keywords"
-						},
-						{
-							"include": "#lvariables"
-						},
-						{
-							"include": "#constants"
-						},
-						{
-							"include": "#functions"
-						},
-						{
-							"include": "#punctuation"
-						},
-						{
-							"include": "#strings"
-						},
-						{
-							"include": "#types"
-						},
-						{
-							"include": "#variables"
-						}
-					]
 				}
 			]
 		},
 		"keywords": {
 			"patterns": [
+				{
+					"comment": "library calls: Lib::func, Lib?::func (null when the library or function doesn't exist)",
+					"match": "\\b([A-Za-z_][A-Za-z0-9_]*)(\\?)?(::)",
+					"captures": {
+						"1": {
+							"name": "entity.name.namespace.stof"
+						},
+						"2": {
+							"name": "keyword.operator.question.stof"
+						},
+						"3": {
+							"name": "keyword.operator.namespace.stof"
+						}
+					}
+				},
+				{
+					"comment": "loop labels: ^outer for (..), break ^outer",
+					"match": "(\\^)([A-Za-z_][A-Za-z0-9_]*)",
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.label.stof"
+						},
+						"2": {
+							"name": "entity.name.label.stof"
+						}
+					}
+				},
 				{
 					"comment": "control flow keywords",
 					"name": "keyword.control.stof",
@@ -443,17 +427,12 @@
 				{
 					"comment": "storage keywords",
 					"name": "keyword.other.stof storage.type.stof",
-					"match": "\\b(let|const|as|root|new|on|this)\\b"
-				},
-				{
-					"comment": "type keyword",
-					"name": "keyword.declaration.type.stof storage.type.stof",
-					"match": "\\b(type)\\b"
+					"match": "\\b(let|const|using|as|root|new|on)\\b"
 				},
 				{
 					"comment": "other keywords",
 					"name": "keyword.other.stof",
-					"match": "\\b(in|typeof|typename|default|case|async)\\b"
+					"match": "\\b(in|typeof|typename|default|case|async|import)\\b"
 				},
 				{
 					"comment": "fn",
@@ -466,8 +445,8 @@
 					"match": "(\\||\\|\\||&&|<<|>>|!)(?!=)"
 				},
 				{
-					"comment": "logical AND, borrow references",
-					"name": "keyword.operator.borrow.and.stof",
+					"comment": "bitwise and",
+					"name": "keyword.operator.bitwise.stof",
 					"match": "&(?![&=])"
 				},
 				{
@@ -523,19 +502,9 @@
 					"match": "::"
 				},
 				{
-					"comment": "subpattern binding",
-					"name": "keyword.operator.subpattern.stof",
-					"match": "@"
-				},
-				{
 					"comment": "dot access",
 					"name": "keyword.operator.access.dot.stof",
 					"match": "\\.(?!\\.)"
-				},
-				{
-					"comment": "ranges, range patterns",
-					"name": "keyword.operator.range.stof",
-					"match": "\\.{2}(=|\\.)?"
 				},
 				{
 					"comment": "colon",
@@ -553,85 +522,93 @@
 					"match": "=>"
 				},
 				{
-					"comment": "dollar macros",
-					"name": "keyword.operator.macro.dollar.stof",
-					"match": "\\$"
+					"comment": "null coalescing",
+					"name": "keyword.operator.nullish.stof",
+					"match": "\\?\\?"
 				},
 				{
-					"comment": "question mark operator, questionably sized, macro kleene matcher",
+					"comment": "optional chaining (null-safe access and calls)",
+					"name": "keyword.operator.optional.stof",
+					"match": "\\?\\.(?!\\d)"
+				},
+				{
+					"comment": "question mark: ternary, optional parameters (name?: type)",
 					"name": "keyword.operator.question.stof",
 					"match": "\\?"
 				}
 			]
 		},
 		"interpolations": {
-			"comment": "curly brace interpolations",
-			"name": "meta.interpolation.stof",
-			"match": "(\\${)[^\"{}]*(})",
-			"captures": {
-				"1": {
-					"name": "punctuation.definition.interpolation.stof"
-				},
-				"2": {
-					"name": "punctuation.definition.interpolation.stof"
+			"comment": "template expressions: ${ .. }",
+			"name": "meta.template.expression.stof",
+			"begin": "\\$\\{",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.definition.template-expression.begin.stof"
 				}
-			}
+			},
+			"end": "\\}",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.template-expression.end.stof"
+				}
+			},
+			"contentName": "source.stof",
+			"patterns": [
+				{
+					"include": "$self"
+				}
+			]
 		},
 		"types": {
 			"patterns": [
 				{
-					"comment": "unit types",
-					"match": "(?<![A-Za-z])(km|kilometer|kilometers|hm|hectometer|hectometers|dcm|decameter|decameters|m|meter|meters|dm|decimeter|decimeters|cm|centimeter|centimeters|mm|millimeter|millimeters|um|micrometer|micrometers|nm|nanometer|nanometers|mi|mile|miles|yd|yard|yards|ft|foot|feet|inch|inches|day|days|hr|hrs|hour|hours|min|mins|minute|minutes|s|second|seconds|ms|millisecond|milliseconds|us|microsecond|microseconds|ns|nanosecond|nanoseconds|K|kelvin|Kelvin|C|celsius|Celsius|F|fahrenheit|Fahrenheit|Gt|gigatonne|gigatonnes|Mt|megatonne|megatonnes|t|tonne|tonnes|kg|kilogram|kilograms|g|gram|grams|mg|milligram|milligrams|ug|microgram|micrograms|ng|nanogram|nanograms|pg|picogram|picograms|ton|tons|Ton|Tons|lb|lbs|pound|pounds|oz|ounce|ounces|rad|radians|deg|degrees|prad|pradians|pdeg|pdegrees|bit|bits|byte|bytes|KiB|kibibytes|KB|kilobytes|MiB|mebibytes|MB|megabytes|GiB|gibibytes|GB|gigabytes|TiB|tebibytes|TB|terabytes|PiB|pebibytes|PB|petabytes|EiB|exbibytes|EB|exabytes|ZiB|zebibytes|ZB|zettabytes|YiB|yobibytes|YB|yottabytes)\\b",
+					"comment": "unit types after ':', '->', '|', or 'as' (Ex. ttl: ms, x as GiB)",
+					"match": "(?:(?<=:)|(?<=->)|(?<=[^|]\\|)|(?<=\\bas))\\s*(km|kilometer|kilometers|hm|hectometer|hectometers|dcm|decameter|decameters|m|meter|meters|dm|decimeter|decimeters|cm|centimeter|centimeters|mm|millimeter|millimeters|um|micrometer|micrometers|nm|nanometer|nanometers|mi|mile|miles|yd|yard|yards|ft|foot|feet|inch|inches|day|days|hr|hrs|hour|hours|min|mins|minute|minutes|s|second|seconds|ms|millisecond|milliseconds|us|microsecond|microseconds|ns|nanosecond|nanoseconds|K|kelvin|Kelvin|C|celsius|Celsius|F|fahrenheit|Fahrenheit|Gt|gigatonne|gigatonnes|Mt|megatonne|megatonnes|t|tonne|tonnes|kg|kilogram|kilograms|g|gram|grams|mg|milligram|milligrams|ug|microgram|micrograms|ng|nanogram|nanograms|pg|picogram|picograms|ton|tons|Ton|Tons|lb|lbs|pound|pounds|oz|ounce|ounces|rad|radians|deg|degrees|prad|pradians|pdeg|pdegrees|bit|bits|byte|bytes|KiB|kibibytes|KB|kilobytes|MiB|mebibytes|MB|megabytes|GiB|gibibytes|GB|gigabytes|TiB|tebibytes|TB|terabytes|PiB|pebibytes|PB|petabytes|EiB|exbibytes|EB|exabytes|ZiB|zebibytes|ZB|zettabytes|YiB|yobibytes|YB|yottabytes)(!?)\\b(?![.(\\[])",
 					"captures": {
 						"1": {
 							"name": "entity.name.type.units.stof"
+						},
+						"2": {
+							"name": "keyword.operator.not-null.stof"
 						}
 					}
 				},
 				{
-					"comment": "primitive types",
-					"name": "entity.name.type.primitive.stof",
-					"match": "\\b(bool|str|list|map|set|unknown|blob|obj|fn|int|float|data|ver|prompt)\\b"
-				},
-				{
-					"comment": "type declarations",
-					"match": "\\b(type)\\s+(_?[A-Z][A-Za-z0-9_]*)\\b",
+					"comment": "unit types before a field name (Ex. MiB memory: 2GB)",
+					"match": "(?<![\\w.])(km|kilometer|kilometers|hm|hectometer|hectometers|dcm|decameter|decameters|m|meter|meters|dm|decimeter|decimeters|cm|centimeter|centimeters|mm|millimeter|millimeters|um|micrometer|micrometers|nm|nanometer|nanometers|mi|mile|miles|yd|yard|yards|ft|foot|feet|inch|inches|day|days|hr|hrs|hour|hours|min|mins|minute|minutes|s|second|seconds|ms|millisecond|milliseconds|us|microsecond|microseconds|ns|nanosecond|nanoseconds|K|kelvin|Kelvin|C|celsius|Celsius|F|fahrenheit|Fahrenheit|Gt|gigatonne|gigatonnes|Mt|megatonne|megatonnes|t|tonne|tonnes|kg|kilogram|kilograms|g|gram|grams|mg|milligram|milligrams|ug|microgram|micrograms|ng|nanogram|nanograms|pg|picogram|picograms|ton|tons|Ton|Tons|lb|lbs|pound|pounds|oz|ounce|ounces|rad|radians|deg|degrees|prad|pradians|pdeg|pdegrees|bit|bits|byte|bytes|KiB|kibibytes|KB|kilobytes|MiB|mebibytes|MB|megabytes|GiB|gibibytes|GB|gigabytes|TiB|tebibytes|TB|terabytes|PiB|pebibytes|PB|petabytes|EiB|exbibytes|EB|exabytes|ZiB|zebibytes|ZB|zettabytes|YiB|yobibytes|YB|yottabytes)(!?)(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*:(?!:))",
 					"captures": {
 						"1": {
-							"name": "keyword.declaration.type.stof storage.type.stof"
+							"name": "entity.name.type.units.stof"
 						},
 						"2": {
-							"name": "entity.name.type.declaration.stof"
+							"name": "keyword.operator.not-null.stof"
 						}
-					},
-					"patterns": [
-						{
-							"include": "#block-comments"
-						},
-						{
-							"include": "#comments"
-						},
-						{
-							"include": "#keywords"
-						},
-						{
-							"include": "#lvariables"
-						},
-						{
-							"include": "#punctuation"
-						},
-						{
-							"include": "#types"
-						},
-						{
-							"include": "#functions"
-						}
-					]
+					}
 				},
 				{
-					"comment": "types",
-					"name": "entity.name.type.stof",
-					"match": "\\b_?[A-Z][A-Za-z0-9_]*!?\\b"
+					"comment": "primitive types (! = not null)",
+					"match": "\\b(bool|str|list|map|set|unknown|blob|obj|fn|int|float|data|ver|prompt)\\b(!?)",
+					"captures": {
+						"1": {
+							"name": "entity.name.type.primitive.stof"
+						},
+						"2": {
+							"name": "keyword.operator.not-null.stof"
+						}
+					}
+				},
+				{
+					"comment": "types and type paths (Ex. Point, <Geometry.Point>, Promise<int>; ! = not null)",
+					"match": "\\b(_?[A-Z][A-Za-z0-9_]*)(!?)",
+					"captures": {
+						"1": {
+							"name": "entity.name.type.stof"
+						},
+						"2": {
+							"name": "keyword.operator.not-null.stof"
+						}
+					}
 				}
 			]
 		},
@@ -738,27 +715,6 @@
 					]
 				},
 				{
-					"comment": "hash strings",
-					"name": "string.quoted.hash.stof",
-					"begin": "#\"",
-					"beginCaptures": {
-						"0": {
-							"name": "punctuation.definition.string.stof"
-						}
-					},
-					"end": "\"#",
-					"endCaptures": {
-						"0": {
-							"name": "punctuation.definition.string.stof"
-						}
-					},
-					"patterns": [
-						{
-							"include": "#escapes"
-						}
-					]
-				},
-				{
 					"comment": "raw strings",
 					"name": "string.quoted.raw.stof",
 					"begin": "r#\"",
@@ -780,6 +736,26 @@
 		"lvariables": {
 			"patterns": [
 				{
+					"comment": "library calls: Lib::func, Lib?::func (null when the library or function doesn't exist)",
+					"match": "\\b([A-Za-z_][A-Za-z0-9_]*)(\\?)?(::)",
+					"captures": {
+						"1": {
+							"name": "entity.name.namespace.stof"
+						},
+						"2": {
+							"name": "keyword.operator.question.stof"
+						},
+						"3": {
+							"name": "keyword.operator.namespace.stof"
+						}
+					}
+				},
+				{
+					"comment": "fields (after a dot)",
+					"name": "variable.other.property.stof",
+					"match": "(?<=\\.)[a-z_][A-Za-z0-9_]*\\b(?!\\s*\\()(?!<[A-Za-z_.]+>\\s*\\()"
+				},
+				{
 					"comment": "self",
 					"name": "variable.language.self.stof",
 					"match": "\\bself\\b"
@@ -788,6 +764,11 @@
 					"comment": "super",
 					"name": "variable.language.super.stof",
 					"match": "\\bsuper\\b"
+				},
+				{
+					"comment": "this (the current function)",
+					"name": "variable.language.this.stof",
+					"match": "\\bthis\\b"
 				}
 			]
 		},
