@@ -4,6 +4,19 @@ All notable changes to the "stof" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.3.0]
+
+Language server support (needs the Stof CLI with `stof lsp`, see the README):
+
+- Errors and warnings as you type, including errors in imported files.
+- Outline of objects, types, fields, and functions.
+- Go to definition for paths, functions (including ones from a type), types, and imports.
+- Hover for signatures, field types and values, doc comments, and library function docs.
+- Completion for paths (`self.`), library functions (`Num::`), types, variables, and keywords.
+- Go to definition, hover, and references for local variables and parameters.
+- Find all references and rename across open Stof files.
+- `stof.server.path` setting for where the CLI is.
+
 ## [0.2.0]
 
 Highlighting updated for Stof 0.10.3:

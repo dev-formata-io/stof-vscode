@@ -1,8 +1,8 @@
 {
   "name": "stof",
   "displayName": "Stof",
-  "description": "Syntax highlighting for Stof (.stof): portable, sandboxed logic inside data",
-  "version": "0.2.0",
+  "description": "Stof (.stof) language support: highlighting, errors and warnings, outline, go to definition, hover docs, completion, references, and rename",
+  "version": "0.3.0",
   "icon": "./icons/light.png",
   "publisher": "Formata",
   "repository": {
@@ -16,6 +16,20 @@
     "Programming Languages"
   ],
   "keywords": ["stof", "formata", "data runtime"],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.6.0"
+  },
   "contributes": {
     "languages": [{
       "id": "stof",
@@ -31,6 +45,16 @@
       "language": "stof",
       "scopeName": "source.stof",
       "path": "./syntaxes/stof.tmLanguage.json"
-    }]
+    }],
+    "configuration": {
+      "title": "Stof",
+      "properties": {
+        "stof.server.path": {
+          "type": "string",
+          "default": "stof",
+          "description": "Path to the Stof CLI, which runs the language server (\"stof lsp\"). Install it with \"cargo install stof-cli\"."
+        }
+      }
+    }
   }
 }
