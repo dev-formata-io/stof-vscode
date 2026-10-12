@@ -15,7 +15,7 @@
   "categories": [
     "Programming Languages"
   ],
-  "keywords": ["stof", "formata", "data runtime"],
+  "keywords": ["stof", "json", "language server", "dsl", "sandbox"],
   "main": "./out/extension.js",
   "scripts": {
     "vscode:prepublish": "npm run compile",

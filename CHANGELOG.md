@@ -13,7 +13,9 @@ Language server support (needs the Stof CLI with `stof lsp`, see the README):
 - Go to definition for paths, functions (including ones from a type), types, and imports.
 - Hover for signatures, field types and values, doc comments, and library function docs.
 - Completion for paths (`self.`), library functions (`Num::`), types, variables, and keywords.
-- Go to definition, hover, and references for local variables and parameters.
+- Go to definition, hover, and references for local variables and parameters, including ones from destructuring
+  (`const { name, age } = user;`, Stof 0.10.5).
+- Files in a package (a `pkg.stof` in their folder or above) are checked with the whole package.
 - Find all references and rename across open Stof files.
 - `stof.server.path` setting for where the CLI is.
 
