@@ -4,6 +4,16 @@ All notable changes to the "stof" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.4.0]
+
+Highlighting updated for Stof 0.12:
+
+- Triple quoted strings (`"""`), with their `${ .. }` expressions highlighted as code and `\${` as a literal.
+- Expression bodies (`fn double(x: int) -> int x * 2`): an attribute or field on the next line is highlighted as
+  one again, instead of as part of the function.
+- Function signature types (`f: fn(int) -> int`): `fn` is a type there, not a call.
+- `Infinity` and `NaN` literals.
+
 ## [0.3.0]
 
 Language server support (needs the Stof CLI with `stof lsp`, see the README):

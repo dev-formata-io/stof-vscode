@@ -46,3 +46,24 @@ async fn main(id: str = 'cus_1', n?: int) -> list {
     drop(event);
     return [true, false, null, void, this];
 }
+
+// Stof 0.11 and 0.12
+#[load]
+fn deps() {
+    await import('https://github.com/formata/intent/releases/download/v1.4.0/intent.pkg', '9f2c...', '@formata/intent@1.4.0');
+}
+
+fn describe(name: str) -> str """
+    Hello ${name.upper()}, "quoted" {braces} and a literal \${ here.
+    """
+
+fn double(x: int) -> int x * 2
+
+#[test]
+fn apply(f: fn(int) -> int, x: int) -> (int | str)! { f(x) }
+
+limits: {
+    max: Infinity
+    nothing: NaN
+    version: 1.0.0-rc.1+build.5
+}

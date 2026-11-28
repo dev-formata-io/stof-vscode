@@ -181,6 +181,11 @@
 					"match": "\\b(true|false)\\b"
 				},
 				{
+					"comment": "infinity and not-a-number",
+					"name": "constant.language.numeric.stof",
+					"match": "\\b(Infinity|NaN)\\b"
+				},
+				{
 					"comment": "null constant",
 					"name": "constant.language.null.stof",
 					"match": "\\b(null|void)\\b"
@@ -283,7 +288,7 @@
 							"name": "punctuation.brackets.angle.stof"
 						}
 					},
-					"end": "(\\{)|(;)",
+					"end": "(\\{)|(;)|$",
 					"endCaptures": {
 						"1": {
 							"name": "punctuation.brackets.curly.stof"
@@ -337,7 +342,7 @@
 				{
 					"comment": "function/method calls, chaining",
 					"name": "meta.function.call.stof",
-					"begin": "((?:r#(?!self|super))?[A-Za-z0-9_]+)(\\()",
+					"begin": "(?!fn\\()((?:r#(?!self|super))?[A-Za-z0-9_]+)(\\()",
 					"beginCaptures": {
 						"1": {
 							"name": "entity.name.function.stof"
@@ -648,6 +653,31 @@
 		},
 		"strings": {
 			"patterns": [
+				{
+					"comment": "triple quoted strings: raw text with ${ .. } expressions (\\${ is a literal ${)",
+					"name": "string.quoted.triple.stof",
+					"begin": "\"\"\"",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.stof"
+						}
+					},
+					"end": "\"\"\"",
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.stof"
+						}
+					},
+					"patterns": [
+						{
+							"name": "constant.character.escape.stof",
+							"match": "\\\\\\$\\{"
+						},
+						{
+							"include": "#interpolations"
+						}
+					]
+				},
 				{
 					"comment": "double-quoted strings",
 					"name": "string.quoted.double.stof",
