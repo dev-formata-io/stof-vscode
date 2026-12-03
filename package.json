@@ -2,8 +2,8 @@
   "name": "stof",
   "displayName": "Stof",
   "description": "Stof (.stof) language support: highlighting, errors and warnings, outline, go to definition, hover docs, completion, references, and rename",
-  "version": "0.4.1",
-  "icon": "./icons/light.png",
+  "version": "0.4.2",
+  "icon": "./icons/icon.png",
   "publisher": "Formata",
   "repository": {
     "type": "git",
