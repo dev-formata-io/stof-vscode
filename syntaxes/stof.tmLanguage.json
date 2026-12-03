@@ -273,7 +273,7 @@
 				{
 					"comment": "function definition",
 					"name": "meta.function.definition.stof",
-					"begin": "\\b((?:async\\s+)?fn)\\s+((?:r#(?!self|super))?[A-Za-z0-9_]+)((\\()|(<))",
+					"begin": "\\b((?:(?:intent|async)\\s+)*fn)\\s+((?:r#(?!self|super))?[A-Za-z0-9_]+)((\\()|(<))",
 					"beginCaptures": {
 						"1": {
 							"name": "keyword.other.fn.stof"
